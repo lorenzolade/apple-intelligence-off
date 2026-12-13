@@ -1,0 +1,4 @@
+.build/
+.swiftpm/
+*.mobileconfig
+.DS_Store
