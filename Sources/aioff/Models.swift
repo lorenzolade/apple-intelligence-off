@@ -53,7 +53,9 @@ enum Models {
       }
       if outcome == "locked" {
         failed.append((known.title, "macOS is still using them. Restart and try again."))
-      } else if let outcome {
+      } else if let outcome, (sizes()?[name] ?? 1) > 0 {
+        // The service can report an error (often UnifiedAssetFramework -1)
+        // after it has removed the files, so only a set still on disk failed.
         failed.append((known.title, outcome))
       }
     }
@@ -73,7 +75,7 @@ enum Models {
     if failure.userInfo["currentLockUsage"] != nil || failure.localizedDescription.contains("current locks") {
       return "locked"
     }
-    return "\(failure.localizedDescription) (\(failure.domain) \(failure.code))"
+    return failure.localizedDescription
   }
 }
 
